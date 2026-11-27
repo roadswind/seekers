@@ -299,29 +299,25 @@
                 </header>
             </div>
 
-            <div class="container testimonial">
-                <div class="testimonial__media">
-                    <video class="testimonial__video" controls playsinline preload="none" poster="assets/img/testimonio-cristian-poster.webp" aria-label="Testimonio de Cristian Sastoque, de Patio Sandwichería, sobre su trabajo con Seekers">
-                        <source src="assets/video/testimonio-cristian-sastoque.mp4" type="video/mp4">
-                    </video>
-                    <button class="testimonial__play" type="button" aria-label="Reproducir el testimonio de Cristian Sastoque">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                    </button>
-                </div>
-                <figure class="quote">
-                    <blockquote class="quote__text">“Nos dimos cuenta de lo importante que es la parte visual de nuestros sándwiches y platos. Se reflejó en más gente viniendo a visitarnos, buscándonos por Instagram y, incluso, en los domicilios.”</blockquote>
-                    <ul class="quote__points" aria-label="Lo que cambió, según Patio">
-                        <li class="tag">Más visitas al restaurante</li>
-                        <li class="tag">Más búsquedas por Instagram</li>
-                        <li class="tag">Más domicilios</li>
-                    </ul>
-                    <figcaption class="quote__who">
-                        <span class="quote__avatar" aria-hidden="true">C</span>
-                        <span>
-                            <span class="quote__name">Cristian Sastoque</span><br>
-                            <span class="quote__role">Patio Sandwichería</span>
+            <div class="container">
+                <figure class="testimonial">
+                    <img class="testimonial__img" src="assets/img/testimonio-cristian-poster.webp" alt="Cristian Sastoque, de Patio Sandwichería, en su cocina" width="1280" height="720" loading="lazy" decoding="async">
+                    <div class="testimonial__body">
+                        <blockquote class="testimonial__text">“Nos dimos cuenta de lo importante que es la parte visual de nuestros sándwiches y platos. Se reflejó en más gente viniendo a visitarnos, buscándonos por Instagram y, incluso, en los domicilios.”</blockquote>
+                        <figcaption class="quote__who">
+                            <span class="quote__avatar" aria-hidden="true">C</span>
+                            <span>
+                                <span class="quote__name">Cristian Sastoque</span><br>
+                                <span class="quote__role">Patio Sandwichería</span>
+                            </span>
+                        </figcaption>
+                    </div>
+                    <button class="testimonial__play" type="button" data-video-open aria-haspopup="dialog">
+                        <span class="testimonial__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
                         </span>
-                    </figcaption>
+                        <span class="sr-only">Ver el testimonio en video de Cristian Sastoque</span>
+                    </button>
                 </figure>
             </div>
         </section>
@@ -539,6 +535,15 @@
     </nav>
 
     <!-- Ficha de proyecto -->
+    <dialog class="video-dialog" id="video-dialog" aria-label="Testimonio de Cristian Sastoque, Patio Sandwichería">
+        <button class="work-dialog__close video-dialog__close" type="button" data-video-close aria-label="Cerrar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <video class="video-dialog__video" controls playsinline preload="none" poster="assets/img/testimonio-cristian-poster.webp">
+            <source src="assets/video/testimonio-cristian-sastoque.mp4" type="video/mp4">
+        </video>
+    </dialog>
+
     <dialog class="work-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
         <button class="work-dialog__close" type="button" data-work-close aria-label="Cerrar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
