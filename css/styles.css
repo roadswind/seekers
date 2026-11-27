@@ -768,32 +768,88 @@ footer[id] {
     color: var(--cream);
 }
 
-.quotes {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+.testimonial {
+    display: grid;
+    gap: 1.25rem;
+    align-items: stretch;
 }
 
-.quotes::-webkit-scrollbar {
+.testimonial__media {
+    min-width: 0;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--ink);
+}
+
+.testimonial__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testimonial__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--ink);
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s var(--ease);
+}
+
+.testimonial__play:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.testimonial__play:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.testimonial__media.is-playing .testimonial__play {
     display: none;
 }
 
 .quote {
-    flex: 0 0 min(88%, 36rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2.5rem;
-    min-height: 23rem;
+    gap: 1.75rem;
     padding: clamp(1.75rem, 3vw, 2.5rem);
     border-radius: var(--r-lg);
     background: var(--ink);
     color: var(--cream);
-    scroll-snap-align: start;
+}
+
+.quote__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quote__points .tag {
+    border-color: var(--line-on-ink);
+}
+
+@media (min-width: 60rem) {
+    .testimonial {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .testimonial__media {
+        aspect-ratio: auto;
+        min-height: 28rem;
+    }
 }
 
 .quote__text {
@@ -831,13 +887,6 @@ footer[id] {
     font-size: 0.9375rem;
     line-height: 1.3;
     color: var(--on-ink-muted);
-}
-
-@media (min-width: 80rem) {
-    .quotes {
-        padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter));
-        scroll-padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter));
-    }
 }
 
 /* --------------------------------------------------------------------------

@@ -113,19 +113,16 @@
         });
     });
 
-    /* 4. Testimonios: carrusel con botones ------------------------------------- */
-    const quotes = document.querySelector("[data-quotes]");
-    if (quotes) {
-        document.querySelectorAll("[data-quotes-step]").forEach((button) => {
-            button.addEventListener("click", () => {
-                const card = quotes.querySelector(".quote");
-                const step = card ? card.getBoundingClientRect().width + 16 : quotes.clientWidth * 0.8;
-                quotes.scrollBy({
-                    left: Number(button.dataset.quotesStep) * step,
-                    behavior: reduceMotion ? "auto" : "smooth",
-                });
-            });
+    /* 4. Testimonio en video: el botón grande inicia la reproducción ---------- */
+    const testimonial = document.querySelector(".testimonial__media");
+    if (testimonial) {
+        const video = testimonial.querySelector("video");
+        const playButton = testimonial.querySelector(".testimonial__play");
+        playButton.addEventListener("click", () => {
+            video.play().catch(() => {});
         });
+        video.addEventListener("play", () => testimonial.classList.add("is-playing"));
+        video.addEventListener("ended", () => testimonial.classList.remove("is-playing"));
     }
 
     /* 5. Navegación flotante: resalta la sección visible ----------------------- */
