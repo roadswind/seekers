@@ -811,20 +811,19 @@ footer[id] {
 @media (min-width: 48rem) {
     /* Escritorio: tarjeta baja; la foto ocupa la derecha y la cita queda a la izquierda */
     .testimonial {
-        min-height: 28rem;
+        min-height: 32rem;
     }
 
     .testimonial__img {
-        inset: 0 0 0 auto;
-        width: auto;
+        inset: 0;
+        width: 118%;
         max-width: none;
         height: 100%;
-        aspect-ratio: 16 / 9;
-        object-position: 50% 50%;
+        object-position: 0 0;
     }
 
     .testimonial::before {
-        background: linear-gradient(90deg, rgba(33, 24, 40, 0.96) 0%, rgba(33, 24, 40, 0.9) 40%, rgba(33, 24, 40, 0.5) 58%, rgba(33, 24, 40, 0) 80%);
+        background: linear-gradient(90deg, rgba(33, 24, 40, 0.94) 0%, rgba(33, 24, 40, 0.82) 34%, rgba(33, 24, 40, 0.4) 54%, rgba(33, 24, 40, 0) 76%);
     }
 
     .testimonial .testimonial__body {
