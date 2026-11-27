@@ -809,12 +809,18 @@ footer[id] {
 }
 
 @media (min-width: 48rem) {
-    /* Se corre al entrevistado hacia la derecha para que la cita quede a la izquierda */
+    /* Escritorio: tarjeta baja; la foto ocupa la derecha y la cita queda a la izquierda */
+    .testimonial {
+        min-height: 28rem;
+    }
+
     .testimonial__img {
-        width: 115%;
+        inset: 0 0 0 auto;
+        width: auto;
         max-width: none;
-        transform-origin: 0 30%;
-        object-position: 0 30%;
+        height: 100%;
+        aspect-ratio: 16 / 9;
+        object-position: 50% 50%;
     }
 
     .testimonial::before {
@@ -822,7 +828,7 @@ footer[id] {
     }
 
     .testimonial .testimonial__body {
-        width: 54%;
+        width: 52%;
         align-self: center;
     }
 }
@@ -841,7 +847,7 @@ footer[id] {
 .testimonial__text {
     max-width: 44rem;
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
