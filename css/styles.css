@@ -1506,3 +1506,29 @@ iframe[src*="calendar.google.com"] {
     opacity: 1;
     transform: none;
 }
+
+/* Acceso de clientes a su plataforma en seekers.business */
+.header-nav {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+.header-nav__link {
+    color: var(--on-ink-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    transition: color .2s, text-decoration-color .2s;
+}
+.header-nav__link:hover,
+.header-nav__link:focus-visible {
+    color: var(--cream);
+    text-decoration-color: var(--lime);
+}
+@media (max-width: 30rem) {
+    .site-header__inner { gap: 0.75rem; }
+    .header-nav__link { font-size: 0.85rem; }
+}
